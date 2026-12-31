@@ -1,197 +1,174 @@
-# AGENTS.md — Projekt gry Taboo na Androida
 
-## 1. Rola agenta
 
-Jesteś programistą Android odpowiedzialnym za implementację gry imprezowej typu Taboo.
+# AGENTS.md
 
-Twoim zadaniem jest stworzenie działającej aplikacji Android na podstawie istniejącego projektu, z zachowaniem już napisanej logiki i modeli danych, o ile są poprawne.
+## 1. Cel projektu
 
-Pracuj bezpośrednio na istniejącym kodzie. Nie twórz niepotrzebnie nowych struktur ani nie przepisuj działających elementów.
+Tworzysz aplikację mobilną na Androida, która będzie zawierała kilka różnych gier towarzyskich.
 
-Najważniejszy cel: dostarczyć kompletną, stabilną i estetyczną grę, którą można uruchomić na telefonie i wykorzystać podczas spotkania towarzyskiego.
+W przyszłości planowane jest dodawanie kolejnych gier, np. gry na literę „P” oraz innych minigier.
 
----
+**Na obecnym etapie implementujesz wyłącznie grę Taboo.**
 
-## 2. Koncepcja gry
+Architektura aplikacji powinna jednak od początku uwzględniać możliwość dodawania kolejnych gier bez konieczności przebudowywania całego projektu.
 
-Gra jest polską wersją gry typu Taboo.
+Nie implementuj teraz żadnych innych gier ani ich mechanik. Przygotuj jedynie rozsądną strukturę, która pozwoli je później dodawać.
 
-### Zasady rozgrywki
-
-- W grze uczestniczy minimum 2 osoby.
-- Każdy uczestnik jest osobnym graczem.
-- Nie ma drużyn.
-- Jedna osoba w danym momencie czyta hasła z telefonu.
-- Pozostali uczestnicy próbują odgadnąć hasło.
-- Osoba czytająca nie może używać słów zakazanych.
-- Za każde poprawnie odgadnięte hasło osoba czytająca otrzymuje 1 punkt.
-- Za pominięte hasło nie przyznaje się punktu.
-- Każdy gracz otrzymuje jedną rundę na turę.
-- Po zakończeniu rundy następuje kolejka kolejnego gracza.
-- Po rozegraniu rund przez wszystkich graczy wyświetlany jest ranking.
-
-### Język
-
-- Aplikacja jest wyłącznie w języku polskim.
-- Nie implementować wyboru języka.
-- Nie implementować tłumaczeń.
-- Wszystkie komunikaty, przyciski i etykiety muszą być po polsku.
-
-### Zakres aplikacji
-
-Aplikacja ma być prosta i szybka w obsłudze.
-
-Nie implementować:
-- Ekranu instrukcji i zasad gry.
-- Systemu drużyn.
-- Logowania.
-- Kont użytkowników.
-- Serwera ani backendu.
-- Trybu online.
-- Synchronizacji między urządzeniami.
-- Reklam.
-- Niepotrzebnych ustawień.
-
-Gra ma działać offline.
-
----
-
-## 3. Technologie
+## 2. Technologia
 
 Preferowany stos technologiczny:
 
-- Kotlin.
-- Android Studio.
-- Jetpack Compose.
-- Material 3.
-- ViewModel.
-- Kotlin Coroutines.
-- StateFlow.
-- kotlinx.serialization do odczytu JSON.
+- Kotlin
+- Android Studio
+- Jetpack Compose
+- Material 3
+- ViewModel
+- Kotlin Coroutines
+- StateFlow
+- kotlinx.serialization
 
-Nie dodawać bibliotek bez uzasadnienia.
+Aplikacja ma działać na Androidzie.
 
-Jeżeli projekt już wykorzystuje inne poprawne rozwiązanie, zachować istniejącą konfigurację, zamiast wymuszać migrację.
+## 3. Język aplikacji
 
----
+- Cała aplikacja ma być w języku polskim.
+- Nie dodawaj wyboru języka.
+- Nazwy ekranów, przyciski, komunikaty i teksty mają być po polsku.
 
-## 4. Struktura ekranów
+## 4. Architektura aplikacji
 
-Aplikacja powinna mieć cztery główne widoki.
+Aplikacja ma mieć główny ekran, z którego użytkownik będzie mógł w przyszłości wybierać różne gry.
 
-### 4.1 HomeScreen
+Przykładowa docelowa struktura:
 
-Ekran startowy.
+- Ekran główny aplikacji – lista dostępnych gier.
+- Moduł Taboo – pierwsza zaimplementowana gra.
+- Kolejne moduły gier – dodawane w przyszłości.
 
-Elementy:
-- Nazwa gry: TABOO.
-- Krótki podtytuł.
-- Duży przycisk START.
+Na obecnym etapie:
 
-Nie dodawać przycisku zasad, ustawień języka ani zbędnych opcji.
+- Na ekranie głównym umieść Taboo jako dostępną grę.
+- Możesz przygotować miejsce na przyszłe gry, ale nie implementuj ich.
+- Nie twórz fikcyjnych mechanik ani niepotrzebnych ekranów dla niezrealizowanych gier.
+- Nie mieszaj logiki Taboo z logiką głównej nawigacji aplikacji.
 
-Kliknięcie START przechodzi do konfiguracji graczy.
+Zadbaj o oddzielenie odpowiedzialności:
 
-### 4.2 SetupScreen
+- Główna aplikacja odpowiada za ekran wyboru gry i nawigację.
+- Moduł Taboo odpowiada za konfigurację, przebieg rozgrywki i wyniki.
+- Logika poszczególnych gier powinna być możliwie niezależna.
 
-Ekran konfiguracji rozgrywki.
+Nie twórz nadmiernie rozbudowanej architektury. Ma być prosta, czytelna i łatwa do rozwijania.
 
-Elementy:
+## 5. Zasady gry Taboo
 
-1. Nagłówek „Kto gra?”.
-2. Pole tekstowe do wpisania imienia gracza.
-3. Przycisk „Dodaj gracza”.
-4. Lista dodanych graczy.
-5. Możliwość usunięcia gracza z listy.
-6. Wybór czasu rundy.
-7. Przycisk „Zaczynamy!”.
+Taboo to gra towarzyska na jednym telefonie.
 
-Dostępne czasy rundy:
-- 30 sekund.
-- 60 sekund.
-- 90 sekund.
-- 120 sekund.
+Przebieg:
 
-Wymagania:
+1. Użytkownik dodaje graczy.
+2. Użytkownik wybiera czas rundy.
+3. Rozpoczyna się gra.
+4. Pierwszy gracz otrzymuje hasło oraz listę słów zakazanych.
+5. Gracz próbuje przekazać hasło pozostałym osobom, nie używając słów zakazanych.
+6. Pozostali gracze próbują odgadnąć hasło.
+7. Za każde poprawnie odgadnięte hasło osoba czytająca otrzymuje 1 punkt.
+8. Za pominięte hasło nie przyznaje się punktu.
+9. Po zakończeniu czasu następuje koniec tury gracza.
+10. Kolejka przechodzi do następnego gracza.
+11. Każdy gracz rozgrywa jedną turę.
+12. Po zakończeniu tur wszystkich graczy wyświetla się ranking wyników.
+
+Gra odbywa się na jednym urządzeniu. Nie potrzeba logowania ani połączenia z internetem.
+
+## 6. Konfiguracja gry
+
+Przed rozpoczęciem użytkownik może:
+
+- Dodać od 2 do 4 graczy.
+- Wpisać nazwy graczy.
+- Wybrać czas rundy: 30, 60, 90 lub 120 sekund.
+
+Nie dodawaj:
+
+- Drużyn.
+- Logowania.
+- Serwera.
+- Reklam.
+- Kategorii haseł wybieranych przez użytkownika.
+- Wyboru języka.
+
+## 7. Ekrany gry Taboo
+
+### Ekran konfiguracji
+
+Powinien umożliwiać:
+
+- Dodawanie graczy.
+- Usuwanie graczy.
+- Edytowanie nazw.
+- Wybór czasu rundy.
+- Rozpoczęcie gry.
+
+Walidacja:
+
 - Minimum 2 graczy.
-- Maksymalnie 4 graczy na początek.
-- Nie można dodać pustego imienia.
-- Usuwanie gracza musi aktualizować listę.
-- Nie dopuszczać do przypadkowego dodania pustych lub powtarzających się imion.
-- Po rozpoczęciu gry punkty wszystkich graczy wynoszą 0.
+- Maksimum 4 graczy.
+- Nazwy nie mogą być puste.
+- Nie pozwalaj rozpocząć gry, jeśli konfiguracja jest nieprawidłowa.
 
-### 4.3 GameScreen
+### Ekran rozgrywki
 
-Najważniejszy ekran aplikacji.
+Powinien wyświetlać:
 
-Wyświetlane informacje:
+- Nazwę aktualnego gracza.
+- Aktualne hasło.
+- Słowa zakazane.
+- Pozostały czas.
+- Liczbę zdobytych punktów.
+- Przycisk „Dobrze”.
+- Przycisk „Pomiń”.
 
-- Imię aktualnego gracza.
-- Informacja „TERAZ CZYTA”.
-- Licznik czasu w formacie MM:SS.
-- Aktualny wynik gracza.
-- Główne hasło.
-- Lista słów zakazanych.
+Przycisk „Dobrze” przyznaje aktualnemu graczowi 1 punkt i wyświetla kolejne hasło.
 
-Przyciski:
+Przycisk „Pomiń” wyświetla kolejne hasło bez przyznawania punktu.
 
-- „START RUNDY”.
-- „ZGADNIĘTE +1 PKT”.
-- „POMIŃ”.
-- „ZAKOŃCZ RUNDĘ”.
+Timer powinien automatycznie zakończyć turę po upływie wybranego czasu.
 
-Zachowanie:
+### Ekran wyników
 
-- Przed rozpoczęciem rundy wyświetlany jest przycisk START RUNDY.
-- Po uruchomieniu timera pojawiają się przyciski ZGADNIĘTE i POMIŃ.
-- ZGADNIĘTE zwiększa wynik aktualnego gracza o 1 i wyświetla kolejne hasło.
-- POMIŃ wyświetla kolejne hasło bez przyznawania punktu.
-- ZAKOŃCZ RUNDĘ kończy aktualną rundę.
-- Po upływie czasu runda kończy się automatycznie.
-- Po zakończeniu rundy przechodzimy do następnego gracza.
-- Po ostatnim graczu przechodzimy do ekranu wyników.
+Po zakończeniu tur wszystkich graczy wyświetl:
 
-Timer nie może resetować się przy ponownym renderowaniu Compose.
+- Ranking graczy.
+- Liczbę punktów każdego gracza.
+- Wyróżnienie zwycięzcy.
+- Przycisk „Zagraj ponownie”.
+- Przycisk „Powrót do menu”.
 
-Timer powinien być kontrolowany przez ViewModel.
+Ranking powinien być sortowany malejąco według liczby punktów.
 
-Nie pozwalać na wielokrotne uruchomienie tego samego timera.
+## 8. Ponowna gra i reset
 
-### 4.4 ResultScreen
+Przycisk „Zagraj ponownie”:
 
-Ekran końcowy.
-
-Elementy:
-
-- Nagłówek „KONIEC GRY!”.
-- Wyróżniony zwycięzca.
-- Liczba zdobytych punktów zwycięzcy.
-- Ranking wszystkich graczy.
-- Przycisk „ZAGRAJ PONOWNIE”.
-- Przycisk „MENU GŁÓWNE”.
-
-Ranking sortowany malejąco według liczby punktów.
-
-Przy remisie należy pokazać wszystkich graczy z równą liczbą punktów na tej samej pozycji.
-
-Ponowna gra:
-- Zachowuje listę graczy.
+- Zachowuje nazwy graczy.
 - Zachowuje wybrany czas rundy.
-- Zeruje wszystkie punkty.
-- Rozpoczyna grę od pierwszego gracza.
+- Zeruje punkty wszystkich graczy.
+- Rozpoczyna nową rozgrywkę od pierwszego gracza.
 
-Powrót do menu:
+Przycisk „Powrót do menu”:
+
 - Zatrzymuje timer.
-- Czyści aktualny stan gry.
-- Przechodzi do ekranu startowego.
+- Czyści stan aktualnej rozgrywki.
+- Wraca do głównego ekranu aplikacji.
 
----
+## 9. Modele danych
 
-## 5. Modele danych
+W projekcie istnieją już modele danych dostarczone przez użytkownika.
 
-Istniejące modele:
+Przeanalizuj istniejący kod przed wprowadzaniem zmian.
 
-### Player.kt
+### Player
 
 ```kotlin
 data class Player(
@@ -201,11 +178,9 @@ data class Player(
 )
 ```
 
-### TabooCard.kt
+### TabooCard
 
 ```kotlin
-import kotlinx.serialization.Serializable
-
 @Serializable
 data class TabooCard(
     val haslo: String,
@@ -214,9 +189,9 @@ data class TabooCard(
 )
 ```
 
-### GameState.kt
+### GameState
 
-Docelowa struktura:
+Docelowy model stanu gry Taboo:
 
 ```kotlin
 data class GameState(
@@ -234,276 +209,257 @@ data class GameState(
 }
 ```
 
-Uwaga: wcześniejsza właściwość `teams` ma zostać zastąpiona przez `players`.
+Jeżeli w istniejącym projekcie modele mają inne nazwy lub dodatkowe pola, najpierw sprawdź ich wykorzystanie i dopiero potem zdecyduj o koniecznych zmianach.
 
-Nie implementować drużyn.
+Nie usuwaj istniejących danych ani funkcjonalności bez uzasadnienia.
 
----
 
-## 6. GameViewModel
 
-GameViewModel odpowiada za całą mechanikę gry.
+10. Plik JSON – baza danych gier
 
-Wymagane funkcje:
+W projekcie istnieje jeden wspólny plik JSON zawierający dane dla różnych gier.
 
-```kotlin
-startGame(players, duration)
-startTimer()
-correctAnswer()
-skipCard()
-endRound()
-finishRound()
-playAgain()
-returnToMenu()
-```
+Plik jest przygotowany tak, aby w przyszłości można było dodawać kolejne gry bez konieczności zmiany jego podstawowej struktury.
 
-### Zasady implementacji
+Przykładowa struktura:
 
-- Stan udostępniać przez StateFlow.
-- Aktualizować stan przez MutableStateFlow.
-- Timer implementować przy użyciu viewModelScope i coroutines.
-- Nie umieszczać logiki gry w composable.
-- Nie wykonywać operacji blokujących główny wątek.
+[
+  {
+    "tytul": "Rodzinny zestaw gier",
+    "wiek": "około 10 lat",
+    "jezyk": "pl",
+    "gry": {
+      "gra_na_p": {
+        "zasady": "Opisz hasło wyłącznie słowami zaczynającymi się na literę P. Zestaw dostosowany do dzieci około 10 lat.",
+        "hasla": [
+          "Kot",
+          "Pies"
+        ]
+      },
+      "taboo": {
+        "zasady": "Opisz hasło, nie używając pięciu zakazanych słów. Zestaw dostosowany do dzieci około 10 lat.",
+        "karty": [
+          {
+            "haslo": "Kot",
+            "zakazane": [
+              "miauczy",
+              "mruczy",
+              "mleko",
+              "mysz",
+              "zwierzę"
+            ]
+          },
+          {
+            "haslo": "Pies",
+            "zakazane": [
+              "szczeka",
+              "buda",
+              "kość",
+              "ogon",
+              "zwierzę"
+            ]
+          }
+        ]
+      }
+    }
+  }
+]
 
-### Punktacja
+Wymagania dotyczące odczytu danych
 
-Za każde poprawnie odgadnięte hasło:
+Zachowaj istniejący format JSON.
 
-```kotlin
-points = points + 1
-```
+Nie zmieniaj nazw pól ani struktury pliku bez wyraźnej potrzeby.
 
-Punkt otrzymuje aktualny czytający, nie osoba zgadująca.
+Plik zawiera tablicę zestawów gier.
 
-Pominięcie hasła nie zmienia punktacji.
+Każdy zestaw posiada tytuł, informację o wieku, język oraz obiekt gry.
 
-### Timer
+Każda gra ma własne zasady i własne dane.
 
-- Uruchamia się po kliknięciu START RUNDY.
-- Odlicza sekundy.
-- Przy osiągnięciu 0 automatycznie kończy rundę.
-- Po zakończeniu rundy nie może dalej odliczać.
-- Nie może działać kilka timerów jednocześnie.
-- Musi zostać zatrzymany przy opuszczeniu gry i usunięciu ViewModelu.
+Gry są identyfikowane przez klucze, np. taboo i gra_na_p.
 
-### Losowanie haseł
+Implementacja Taboo
 
-- Hasła losowane z lokalnego JSON.
-- Nie powinny powtarzać się w ramach jednego cyklu talii.
-- Po wykorzystaniu całej talii można ponownie ją potasować.
-- Nie pokazywać tej samej karty bezpośrednio po sobie, jeżeli dostępne są inne karty.
-- Pusta baza haseł powinna zostać obsłużona jako błąd, a nie powodować crash aplikacji.
+Na obecnym etapie zaimplementuj odczyt wyłącznie danych z:
 
-### Zakończenie rundy
+gry.taboo
 
-Po zakończeniu rundy:
+Wykorzystuj:
 
-- Zatrzymać timer.
-- Zablokować przyciski punktacji.
-- Przejść do następnego gracza.
-- Przywrócić początkowy czas rundy.
-- Wylosować następne hasło.
+zasady – opis zasad gry.
 
-Po zakończeniu rundy ostatniego gracza:
+karty – listę kart Taboo.
 
-- Ustawić gameFinished = true.
-- Pokazać ResultScreen.
+haslo – hasło do odgadnięcia.
 
----
+zakazane – listę pięciu słów zakazanych.
 
-## 7. JSON i dane gry
+Dane kart powinny być mapowane na istniejący model TabooCard, jeśli jego struktura jest zgodna.
 
-Hasła są już dostarczone w pliku JSON.
+Przykładowy model:
 
-Nie generować nowej bazy haseł i nie zmieniać jej struktury bez potrzeby.
+@Serializable
+data class TabooCard(
+    val haslo: String,
+    val zakazane: List<String>
+)
 
-Oczekiwany format pojedynczej karty:
+Można również przygotować model opisujący dane gry:
 
-```json
-{
-  "haslo": "SAMOCHÓD",
-  "zakazane": [
-    "AUTO",
-    "POJAZD",
-    "KOŁA",
-    "SILNIK",
-    "DROGA"
-  ],
-  "kategoria": "Transport"
-}
-```
+@Serializable
+data class TabooGameData(
+    val zasady: String,
+    val karty: List<TabooCard>
+)
 
-Plik powinien znajdować się w:
+Oraz modele reprezentujące strukturę całego pliku:
 
-`app/src/main/assets/`
+@Serializable
+data class GameCollection(
+    val tytul: String,
+    val wiek: String,
+    val jezyk: String,
+    val gry: GamesData
+)
 
-Użyć istniejącego WordRepository, jeżeli jest już zaimplementowany.
+@Serializable
+data class GamesData(
+    val taboo: TabooGameData
+)
 
-W przeciwnym wypadku utworzyć repozytorium odpowiedzialne za:
-- Odczyt JSON z assets.
-- Deserializację do List<TabooCard>.
-- Obsługę błędów odczytu i deserializacji.
+Jeżeli plik zawiera więcej niż jeden zestaw, repozytorium powinno obsługiwać listę GameCollection, a nie pojedynczy obiekt.
+
+Uwaga: model GamesData może być na obecnym etapie ograniczony do Taboo, ale rozwiązanie powinno umożliwiać późniejsze dodanie kolejnych pól odpowiadających innym grom.
+
+Wybór zestawu
+
+Na obecnym etapie nie dodawaj ekranu wyboru zestawu, jeśli nie jest potrzebny do podstawowej rozgrywki.
+
+Możesz przyjąć pierwszy dostępny zestaw z pliku JSON.
+
+Nie dodawaj teraz obsługi gra_na_p do logiki gry ani interfejsu. Jej implementacja nastąpi w przyszłości.
+
+Repozytorium danych
+
+Odczyt pliku JSON powinien być oddzielony od logiki rozgrywki.
+
+Zalecane rozwiązanie:
+
+GameRepository – odpowiada za odczyt wspólnego pliku JSON.
+
+TabooGameData – reprezentuje dane potrzebne grze Taboo.
+
+TabooCard – reprezentuje pojedynczą kartę.
+
+Repozytorium powinno obsługiwać błędy odczytu i deserializacji oraz przekazywać czytelny komunikat o problemie.
+
+Gra ma działać offline, korzystając z lokalnego pliku JSON.
+
+
+
+## 11. Logika gry i timer
+
+Logika rozgrywki powinna znajdować się w ViewModelu, a nie bezpośrednio w komponentach UI.
+
+Zalecane funkcje:
+
+- `startGame()`
+- `startTimer()`
+- `correctAnswer()`
+- `skipCard()`
+- `nextCard()`
+- `endRound()`
+- `finishGame()`
+- `playAgain()`
+- `returnToMenu()`
+
+Stan gry udostępniaj przez StateFlow.
+
+Timer powinien być realizowany przy użyciu Coroutines.
 
 Ważne:
-- Zachować polskie znaki.
-- Używać UTF-8.
-- Nie wymagać dostępu do internetu.
-- Nie pobierać haseł z zewnętrznych źródeł.
 
----
+- Timer nie może działać po zakończeniu rundy.
+- Timer nie może działać po powrocie do menu.
+- Nie można zdobywać punktów po zakończeniu rundy.
+- Zakończenie rundy musi być bezpieczne przy jednoczesnym wywołaniu przez timer i przycisk.
+- Zakończenie rundy nie może zostać wykonane wielokrotnie.
+- Po zakończeniu ostatniej rundy należy wyświetlić wyniki.
+- Po zmianie gracza należy poprawnie zresetować czas.
 
-## 8. Wygląd aplikacji
+## 12. Wygląd aplikacji
 
-Preferowany styl:
+Interfejs powinien być:
 
 - Nowoczesny.
-- Minimalistyczny.
-- Ciemny motyw.
-- Fioletowy kolor akcentujący.
-- Duże, czytelne hasła.
-- Duże przyciski.
-- Zaokrąglone karty.
-- Prosta nawigacja.
+- Czytelny.
+- Estetyczny.
+- Intuicyjny.
+- Dopasowany do telefonu.
+- Zbudowany w Jetpack Compose i Material 3.
 
-Kolory bazowe:
+Zadbaj o spójność wizualną głównego ekranu aplikacji i modułu Taboo.
 
-```kotlin
-private val Bg = Color(0xFF151522)
-private val Panel = Color(0xFF252438)
-private val Purple = Color(0xFF9B7BFF)
-private val TextWhite = Color(0xFFF7F5FF)
-private val Muted = Color(0xFFAAA8BD)
-```
+Ekran gry powinien przede wszystkim eksponować hasło i słowa zakazane, ponieważ są najważniejsze podczas rozgrywki.
 
-Ekran rozgrywki powinien być maksymalnie czytelny, ponieważ użytkownicy będą korzystać z niego podczas spotkań towarzyskich.
+Przyciski „Dobrze” i „Pomiń” powinny być łatwo dostępne.
 
-Nie stosować nadmiernych animacji ani dekoracji.
+Nie komplikuj interfejsu niepotrzebnymi elementami.
 
----
+## 13. Ważne zasady implementacji
 
-## 9. Architektura plików
+1. Najpierw przeanalizuj cały istniejący projekt.
+2. Sprawdź aktualną strukturę katalogów i plików.
+3. Sprawdź istniejące modele danych.
+4. Sprawdź plik JSON z hasłami.
+5. Nie nadpisuj bez potrzeby istniejących plików.
+6. Nie twórz duplikatów klas i funkcji.
+7. Nie zmieniaj nazw istniejących elementów bez uzasadnienia.
+8. Nie usuwaj działających funkcjonalności.
+9. Nie dodawaj bibliotek, jeśli nie są potrzebne.
+10. Nie implementuj innych gier niż Taboo.
+11. Nie twórz rozbudowanych abstrakcji tylko na potrzeby przyszłych funkcji.
+12. Kod powinien być czytelny, uporządkowany i łatwy do dalszego rozwijania.
+13. Zadbaj o poprawne importy i kompilację projektu.
 
-Preferowana struktura:
+## 14. Testowanie
 
-```text
-com.example.taboo
-│
-├── data
-│   ├── WordCard.kt
-│   └── WordRepository.kt
-│
-├── model
-│   ├── Player.kt
-│   ├── TabooCard.kt
-│   └── GameState.kt
-│
-├── ui
-│   ├── HomeScreen.kt
-│   ├── SetupScreen.kt
-│   ├── GameScreen.kt
-│   ├── ResultScreen.kt
-│   └── TabooApp.kt
-│
-├── viewmodel
-│   ├── GameViewModel.kt
-│   └── GameViewModelFactory.kt
-│
-└── MainActivity.kt
-```
+Sprawdź przede wszystkim:
 
-Można dostosować strukturę do istniejącego projektu.
+- Dodawanie i usuwanie graczy.
+- Walidację liczby graczy.
+- Wybór czasu rundy.
+- Przyznawanie punktów.
+- Pomijanie haseł.
+- Automatyczne zakończenie rundy.
+- Przechodzenie do kolejnego gracza.
+- Zakończenie całej gry.
+- Poprawność rankingu.
+- Ponowną grę.
+- Powrót do menu.
+- Zatrzymywanie timera.
+- Ładowanie haseł z JSON.
+- Działanie bez internetu.
 
-Nie tworzyć duplikatów klas.
+Jeśli to możliwe, dodaj testy jednostkowe logiki ViewModelu.
 
----
+## 15. Kryteria zakończenia
 
-## 10. Obsługa błędów i przypadków brzegowych
+Implementacja jest zakończona, gdy:
 
-Zaimplementować obsługę następujących sytuacji:
-
-- Brak haseł w JSON.
-- Niepoprawny JSON.
-- Mniej niż 2 graczy.
-- Próba rozpoczęcia rundy bez karty.
-- Wielokrotne kliknięcie START RUNDY.
-- Kliknięcie ZAKOŃCZ RUNDĘ tuż przed końcem timera.
-- Szybkie kliknięcie ZGADNIĘTE.
-- Zakończenie gry po ostatnim graczu.
-- Remis w rankingu.
-- Powrót do menu podczas rundy.
-- Zmiana konfiguracji przed rozpoczęciem gry.
-
-Nie dopuszczać do ujemnego czasu.
-Nie przyznawać punktów po zakończeniu rundy.
-Nie uruchamiać kilku timerów równolegle.
-
----
-
-## 11. Testy
-
-Przetestować:
-
-1. Dodawanie i usuwanie graczy.
-2. Wybór czasu rundy.
-3. Odczyt haseł z JSON.
-4. Losowanie kart.
-5. Poprawną odpowiedź i naliczanie punktów.
-6. Pomijanie karty bez naliczania punktów.
-7. Automatyczne zakończenie rundy.
-8. Przejście do następnego gracza.
-9. Zakończenie gry po ostatnim graczu.
-10. Poprawne sortowanie rankingu.
-11. Ponowną grę z wyzerowanymi punktami.
-12. Powrót do menu.
-
----
-
-## 12. Kryteria ukończenia
-
-Projekt można uznać za gotowy, gdy:
-
-- Aplikacja kompiluje się bez błędów.
-- Wszystkie cztery ekrany działają.
-- JSON jest poprawnie odczytywany.
-- Gra działa offline.
+- Aplikacja uruchamia się poprawnie.
+- Na ekranie głównym można wybrać Taboo.
+- Można skonfigurować graczy i czas rundy.
+- Można rozegrać pełną grę.
+- Punkty są prawidłowo naliczane.
 - Timer działa poprawnie.
-- Punktacja przypisuje punkty właściwej osobie.
-- Gracze rozgrywają swoje rundy po kolei.
-- Po ostatnim graczu pojawia się ranking.
+- Po zakończeniu wszystkich tur wyświetla się ranking.
 - Można rozpocząć ponowną grę.
-- Aplikacja nie crashuje przy typowych interakcjach.
+- Można wrócić do głównego menu.
+- Gra działa offline.
+- Projekt poprawnie się kompiluje.
+- Struktura projektu pozwala w przyszłości dodawać kolejne gry bez przebudowywania całej aplikacji.
 
-Na końcu:
-1. Uruchom testy.
-2. Skompiluj aplikację.
-3. Usuń błędy kompilacji.
-4. Sprawdź najważniejsze scenariusze na emulatorze lub urządzeniu.
-5. Przygotuj podsumowanie wykonanych zmian.
+**Najważniejsze:** obecnie priorytetem jest kompletna, stabilna i dobrze działająca gra Taboo. Przygotuj aplikację na przyszłe rozszerzenia, ale nie implementuj ich przedwcześnie.
 
----
-
-## 13. Sposób pracy agenta
-
-Przed implementacją:
-
-1. Przeanalizuj cały istniejący projekt.
-2. Sprawdź aktualne modele, ViewModel, repozytorium i konfigurację Gradle.
-3. Zidentyfikuj, które elementy już istnieją.
-4. Nie duplikuj istniejącego kodu.
-
-Podczas implementacji:
-
-1. Zachowuj istniejącą logikę, jeśli działa poprawnie.
-2. Wprowadzaj zmiany stopniowo.
-3. Utrzymuj oddzielenie UI od logiki.
-4. Nie dodawaj niepotrzebnych funkcjonalności.
-5. Dbaj o czytelność i stabilność kodu.
-
-Po implementacji:
-
-1. Zweryfikuj kompilację.
-2. Napraw błędy.
-3. Opisz zmienione pliki.
-4. Wskaż ewentualne ograniczenia lub rzeczy wymagające dalszych testów.
-
-**Priorytet: kompletna, prosta i stabilna gra Taboo na Androida, a nie rozbudowana platforma do gier.**
